@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore professional website design packages and pricing at Wahab Web Studio.">
+<title>Services & Pricing | Wahab Web Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --black:#0A0A0A;
+  --gold:#D4A017;
+  --white:#FFFFFF;
+  --gray:#AAAAAA;
+  --card:#151515;
+  --border:#292929;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{width:88%;max-width:1200px;margin:auto}
+
+/* NAVBAR */
+.navbar{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(10,10,10,.96);
+  border-bottom:1px solid rgba(212,160,23,.3);
+  backdrop-filter:blur(12px);
+}
+.nav-inner{
+  width:88%;max-width:1200px;margin:auto;
+  min-height:78px;display:flex;
+  justify-content:space-between;align-items:center;
+}
+.logo{font-size:22px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:27px;list-style:none}
+.nav-links a{font-size:13px;color:#ddd;transition:.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{
+  display:none;background:none;border:none;
+  color:white;font-size:28px;cursor:pointer;
+}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 22px;border-radius:5px;
+  font-size:13px;font-weight:600;
+  border:1px solid var(--gold);transition:.3s;
+  cursor:pointer;
+}
+.btn-gold{background:var(--gold);color:#111}
+.btn-outline{color:var(--gold);background:transparent}
+.btn:hover{
+  transform:translateY(-3px);
+  background:white;color:#111;border-color:white;
+}
+
+/* PAGE HERO */
+.page-hero{
+  padding:100px 20px 85px;
+  text-align:center;
+  background:
+  linear-gradient(rgba(10,10,10,.87),rgba(10,10,10,.94)),
+  url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85')
+  center/cover no-repeat;
+  border-bottom:1px solid #30250b;
+}
+.page-hero .eyebrow{
+  color:var(--gold);font-size:12px;
+  letter-spacing:4px;font-weight:700;
+}
+.page-hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(36px,5vw,57px);
+  margin:18px 0 13px;
+}
+.page-hero h1 span{color:var(--gold)}
+.page-hero p{color:#bbb;font-size:14px;line-height:1.8}
+
+/* PRICING */
+.section{padding:85px 0}
+.section-heading{text-align:center;margin-bottom:48px}
+.section-heading .eyebrow{
+  color:var(--gold);font-size:11px;
+  font-weight:700;letter-spacing:3px;margin-bottom:12px;
+}
+.section-heading h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(29px,4vw,42px);margin-bottom:12px;
+}
+.section-heading p{font-size:13px;color:var(--gray)}
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:25px;align-items:stretch;
+}
+.price-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:11px;padding:34px 27px;
+  position:relative;transition:.3s;
+  display:flex;flex-direction:column;
+}
+.price-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--gold);
+  box-shadow:0 15px 35px rgba(212,160,23,.08);
+}
+.price-card.popular{
+  border:1px solid var(--gold);
+  box-shadow:0 0 25px rgba(212,160,23,.09);
+}
+.popular-badge{
+  position:absolute;top:-14px;left:50%;
+  transform:translateX(-50%);
+  background:var(--gold);color:#111;
+  font-size:10px;font-weight:800;
+  letter-spacing:1px;padding:7px 18px;
+  border-radius:20px;white-space:nowrap;
+}
+.plan-icon{
+  width:54px;height:54px;
+  display:grid;place-items:center;
+  border-radius:9px;background:rgba(212,160,23,.12);
+  color:var(--gold);font-size:25px;margin-bottom:22px;
+}
+.price-card h3{font-size:21px;margin-bottom:8px}
+.plan-description{font-size:12px;color:var(--gray);line-height:1.8}
+.price{
+  font-size:35px;font-weight:800;
+  color:var(--gold);margin:23px 0 5px;
+}
+.price small{font-size:12px;font-weight:400;color:#aaa}
+.price-note{font-size:11px;color:#888}
+.card-divider{height:1px;background:#333;margin:23px 0}
+.features{list-style:none;margin-bottom:28px;flex:1}
+.features li{
+  font-size:12px;color:#ccc;
+  padding:10px 0;border-bottom:1px solid #292929;
+}
+.features li::before{
+  content:"✓";color:var(--gold);
+  font-weight:800;margin-right:11px;
+}
+.order-btn{width:100%;margin-top:auto}
+.popular .order-btn{background:var(--gold);color:#111}
+
+/* WHAT YOU GET */
+.benefits-section{background:#101010}
+.benefits-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.benefit-card{
+  padding:27px 18px;text-align:center;
+  background:#151515;border:1px solid #303030;
+  border-radius:9px;transition:.3s;
+}
+.benefit-card:hover{
+  border-color:var(--gold);transform:translateY(-5px);
+}
+.benefit-icon{
+  font-size:29px;color:var(--gold);margin-bottom:14px;
+}
+.benefit-card h3{font-size:14px;margin-bottom:8px}
+.benefit-card p{font-size:11px;color:var(--gray);line-height:1.8}
+
+/* CTA */
+.cta{
+  padding:70px 20px;text-align:center;
+  background:linear-gradient(120deg,#17130a,#0b0b0b);
+  border-top:1px solid #48380e;
+  border-bottom:1px solid #48380e;
+}
+.cta h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(29px,4vw,42px);margin-bottom:14px;
+}
+.cta h2 span{color:var(--gold)}
+.cta p{color:#bbb;font-size:13px;margin-bottom:25px}
+
+/* FOOTER */
+footer{background:#050505;padding:48px 0 20px}
+.footer-content{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:35px;padding-bottom:35px;
+}
+.footer-about p{
+  font-size:12px;color:#999;
+  line-height:1.9;margin-top:15px;max-width:350px;
+}
+.footer-col h4{font-size:14px;margin-bottom:17px;color:var(--gold)}
+.footer-col a{
+  display:block;color:#aaa;font-size:12px;
+  margin-bottom:12px;transition:.3s;
+}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid #292929;padding-top:20px;
+  text-align:center;color:#777;font-size:11px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .pricing-grid{grid-template-columns:repeat(2,1fr)}
+  .benefits-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  .nav-inner{min-height:70px}
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:70px;left:0;
+    width:100%;background:#101010;
+    flex-direction:column;align-items:stretch;
+    gap:0;border-bottom:1px solid var(--gold);
+  }
+  .nav-links.show{display:flex}
+  .nav-links li{padding:15px 7%;border-top:1px solid #222}
+  .container{width:90%}
+  .page-hero{padding:80px 15px 65px}
+  .section{padding:65px 0}
+  .pricing-grid,.benefits-grid{grid-template-columns:1fr}
+  .price-card{padding:30px 23px}
+  .footer-content{grid-template-columns:1fr;gap:25px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+
+    <a href="index.html" class="logo">
+      WAHAB <span>WEB STUDIO.</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a class="active" href="services.html">Services</a></li>
+      <li><a href="work.html">My Work</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+  </div>
+</nav>
+
+<!-- PAGE HEADING -->
+<header class="page-hero">
+  <div class="eyebrow">PROFESSIONAL WEB DESIGN SOLUTIONS</div>
+  <h1>Our Services <span>& Pricing</span></h1>
+  <p>Transparent pricing. No hidden charges.</p>
+</header>
+
+<!-- PRICING CARDS -->
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">CHOOSE YOUR PACKAGE</div>
+      <h2>Website <span style="color:#D4A017">Pricing Plans</span></h2>
+      <p>Choose the right website package for your business.</p>
+    </div>
+
+    <div class="pricing-grid">
+
+      <!-- BUSINESS WEBSITE -->
+      <div class="price-card">
+
+        <div class="plan-icon">✧</div>
+
+        <h3>Business Website</h3>
+        <p class="plan-description">
+          A professional website to introduce your business online.
+        </p>
+
+        <div class="price">
+          Rs. 8,000 <small>/ project</small>
+        </div>
+
+        <div class="price-note">Perfect for small businesses</div>
+
+        <div class="card-divider"></div>
+
+        <ul class="features">
+          <li>5 Professional Pages</li>
+          <li>Mobile Friendly Design</li>
+          <li>WhatsApp Button</li>
+          <li>Contact Form</li>
+          <li>3 Days Delivery</li>
+        </ul>
+
+        <a class="btn btn-gold order-btn"
+           href="https://wa.me/923412859319?text=Hi%20Wahab%2C%20I%20want%20to%20order%20Business%20Website"
+           target="_blank" rel="noopener">
+          Order This Plan ↗
+        </a>
+
+      </div>
+
+      <!-- ONLINE SHOP -->
+      <div class="price-card popular">
+
+        <div class="popular-badge">MOST POPULAR</div>
+
+        <div class="plan-icon">▣</div>
+
+        <h3>Online Shop</h3>
+        <p class="plan-description">
+          Showcase your products and receive customer orders online.
+        </p>
+
+        <div class="price">
+          Rs. 15,000 <small>/ project</small>
+        </div>
+
+        <div class="price-note">Ideal for online stores</div>
+
+        <div class="card-divider"></div>
+
+        <ul class="features">
+          <li>Product List</li>
+          <li>Order Button</li>
+          <li>WhatsApp Checkout</li>
+          <li>8 Professional Pages</li>
+          <li>5 Days Delivery</li>
+        </ul>
+
+        <a class="btn btn-gold order-btn"
+           href="https://wa.me/923412859319?text=Hi%20Wahab%2C%20I%20want%20to%20order%20Online%20Shop"
+           target="_blank" rel="noopener">
+          Order This Plan ↗
+        </a>
+
+      </div>
+
+      <!-- LANDING PAGE -->
+      <div class="price-card">
+
+        <div class="plan-icon">◈</div>
+
+        <h3>Landing Page</h3>
+        <p class="plan-description">
+          A focused landing page to promote a product or service.
+        </p>
+
+        <div class="price">
+          Rs. 5,000 <small>/ project</small>
+        </div>
+
+        <div class="price-note">Perfect for campaigns</div>
+
+        <div class="card-divider"></div>
+
+        <ul class="features">
+          <li>1 Professional Page</li>
+          <li>Fast Delivery</li>
+          <li>Lead Form</li>
+          <li>WhatsApp Button</li>
+        </ul>
+
+        <a class="btn btn-gold order-btn"
+           href="https://wa.me/923412859319?text=Hi%20Wahab%2C%20I%20want%20to%20order%20Landing%20Page"
+           target="_blank" rel="noopener">
+          Order This Plan ↗
+        </a>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="section benefits-section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">OUR COMMITMENT</div>
+      <h2>What You Get In <span style="color:#D4A017">Every Project</span></h2>
+      <p>Every project is designed with quality, usability and your business goals in mind.</p>
+    </div>
+
+    <div class="benefits-grid">
+
+      <div class="benefit-card">
+        <div class="benefit-icon">⚡</div>
+        <h3>Fast Delivery</h3>
+        <p>Clear timelines and an efficient website development process.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">▣</div>
+        <h3>Mobile Friendly</h3>
+        <p>Responsive layouts designed for phones, tablets and desktops.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">☏</div>
+        <h3>WhatsApp Support</h3>
+        <p>Easy communication for project updates and customer enquiries.</p>
+      </div>
+
+      <div class="benefit-card">
+        <div class="benefit-icon">⌕</div>
+        <h3>SEO Ready</h3>
+        <p>Search-friendly page structure and essential SEO foundations.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <div class="eyebrow">LET'S WORK TOGETHER</div>
+    <h2>Ready To Build Your <span>Website?</span></h2>
+    <p>Tell me about your business and let's choose the right package.</p>
+
+    <a class="btn btn-gold"
+       href="https://wa.me/923412859319?text=Hi%20Wahab%2C%20I%20want%20to%20discuss%20a%20website%20project."
+       target="_blank" rel="noopener">
+      Contact Me on WhatsApp ↗
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+
+    <div class="footer-content">
+
+      <div class="footer-about">
+        <a href="index.html" class="logo">
+          WAHAB <span>WEB STUDIO.</span>
+        </a>
+
+        <p>
+          Professional web design solutions for businesses.
+          Modern, mobile-friendly and business-focused websites
+          built to strengthen your online presence.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">My Work</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <a href="https://wa.me/923412859319" target="_blank" rel="noopener">
+          WhatsApp: 03412859319
+        </a>
+        <a href="https://instagram.com/itswahab786" target="_blank" rel="noopener">
+          Instagram: @itswahab786
+        </a>
+        <a href="https://instagram.com/itswahab786" target="_blank" rel="noopener">
+          Let's Connect
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> Wahab Web Studio. All Rights Reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+// MOBILE NAVIGATION
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function(){
+  navLinks.classList.toggle("show");
+  menuBtn.textContent =
+    navLinks.classList.contains("show") ? "✕" : "☰";
+});
+
+// CLOSE MOBILE MENU AFTER CLICK
+document.querySelectorAll(".nav-links a").forEach(function(link){
+  link.addEventListener("click", function(){
+    navLinks.classList.remove("show");
+    menuBtn.textContent = "☰";
+  });
+});
+
+// AUTOMATIC COPYRIGHT YEAR
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>

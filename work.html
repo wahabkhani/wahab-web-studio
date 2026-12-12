@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore website design projects by Wahab Web Studio.">
+<title>My Work | Wahab Web Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --black:#0A0A0A;
+  --gold:#D4A017;
+  --white:#FFFFFF;
+  --gray:#AAAAAA;
+  --card:#151515;
+  --border:#292929;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{width:88%;max-width:1200px;margin:auto}
+
+/* NAVBAR */
+.navbar{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(10,10,10,.96);
+  border-bottom:1px solid rgba(212,160,23,.3);
+  backdrop-filter:blur(12px);
+}
+.nav-inner{
+  width:88%;max-width:1200px;margin:auto;
+  min-height:78px;display:flex;
+  justify-content:space-between;align-items:center;
+}
+.logo{font-size:22px;font-weight:800;letter-spacing:1px}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:27px;list-style:none}
+.nav-links a{font-size:13px;color:#ddd;transition:.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.menu-btn{
+  display:none;background:none;border:none;
+  color:white;font-size:28px;cursor:pointer;
+}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:13px 22px;border-radius:5px;
+  font-size:13px;font-weight:600;
+  border:1px solid var(--gold);transition:.3s;cursor:pointer;
+}
+.btn-gold{background:var(--gold);color:#111}
+.btn-outline{color:var(--gold);background:transparent}
+.btn:hover{
+  transform:translateY(-3px);
+  background:white;color:#111;border-color:white;
+}
+
+/* PAGE HERO */
+.page-hero{
+  padding:100px 20px 85px;
+  text-align:center;
+  background:
+  linear-gradient(rgba(10,10,10,.87),rgba(10,10,10,.94)),
+  url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85')
+  center/cover no-repeat;
+  border-bottom:1px solid #30250b;
+}
+.eyebrow{
+  color:var(--gold);font-size:12px;
+  letter-spacing:4px;font-weight:700;
+}
+.page-hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,5vw,58px);
+  margin:18px 0 13px;
+}
+.page-hero h1 span{color:var(--gold)}
+.page-hero p{color:#bbb;font-size:14px;line-height:1.8}
+
+/* PROJECT SECTION */
+.section{padding:85px 0}
+.section-heading{text-align:center;margin-bottom:45px}
+.section-heading h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(29px,4vw,42px);margin-bottom:12px;
+}
+.section-heading p{color:var(--gray);font-size:13px}
+.projects-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:28px;
+}
+.project-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:11px;overflow:hidden;
+  transition:.3s;
+}
+.project-card:hover{
+  transform:translateY(-7px);
+  border-color:var(--gold);
+  box-shadow:0 12px 35px rgba(212,160,23,.08);
+}
+.project-image{
+  height:290px;overflow:hidden;
+  position:relative;background:#222;
+}
+.project-image img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .5s;
+}
+.project-card:hover .project-image img{transform:scale(1.06)}
+.project-info{padding:25px}
+.project-category{
+  color:var(--gold);font-size:10px;
+  font-weight:700;letter-spacing:2px;
+}
+.project-info h2{font-size:21px;margin:10px 0}
+.project-info p{
+  color:var(--gray);font-size:12px;line-height:1.9;
+  margin-bottom:20px;
+}
+.project-footer{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;flex-wrap:wrap;
+}
+.project-number{font-size:12px;color:#777;font-weight:600}
+
+/* CTA */
+.cta{
+  padding:75px 25px;text-align:center;
+  background:linear-gradient(120deg,#17130a,#0b0b0b);
+  border:1px solid #49390d;border-radius:12px;
+  margin-bottom:85px;
+}
+.cta h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,4vw,42px);margin-bottom:15px;
+}
+.cta h2 span{color:var(--gold)}
+.cta p{font-size:13px;color:#bbb;line-height:1.8;margin-bottom:25px}
+
+/* FOOTER */
+footer{background:#050505;padding:48px 0 20px}
+.footer-content{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:35px;padding-bottom:35px;
+}
+.footer-about p{
+  font-size:12px;color:#999;
+  line-height:1.9;margin-top:15px;max-width:350px;
+}
+.footer-col h4{font-size:14px;margin-bottom:17px;color:var(--gold)}
+.footer-col a{
+  display:block;color:#aaa;font-size:12px;
+  margin-bottom:12px;transition:.3s;
+}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid #292929;padding-top:20px;
+  text-align:center;color:#777;font-size:11px;
+}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+  .project-image{height:250px}
+}
+@media(max-width:650px){
+  .nav-inner{min-height:70px}
+  .menu-btn{display:block}
+  .nav-links{
+    display:none;position:absolute;top:70px;left:0;
+    width:100%;background:#101010;
+    flex-direction:column;align-items:stretch;
+    gap:0;border-bottom:1px solid var(--gold);
+  }
+  .nav-links.show{display:flex}
+  .nav-links li{padding:15px 7%;border-top:1px solid #222}
+  .container{width:90%}
+  .page-hero{padding:80px 15px 65px}
+  .section{padding:65px 0}
+  .projects-grid{grid-template-columns:1fr}
+  .project-image{height:230px}
+  .project-info{padding:22px}
+  .cta{margin-bottom:60px;padding:55px 18px}
+  .footer-content{grid-template-columns:1fr;gap:25px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+
+    <a href="index.html" class="logo">
+      WAHAB <span>WEB STUDIO.</span>
+    </a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a class="active" href="work.html">My Work</a></li>
+      <li><a href="reviews.html">Reviews</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+  </div>
+</nav>
+
+<!-- PAGE HEADING -->
+<header class="page-hero">
+  <div class="eyebrow">MY PORTFOLIO</div>
+  <h1>My <span>Work</span></h1>
+  <p>Real projects designed for real businesses</p>
+</header>
+
+<!-- PROJECTS -->
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading">
+      <div class="eyebrow">SELECTED PROJECTS</div>
+      <h2>Projects That <span style="color:#D4A017">Make An Impact</span></h2>
+      <p>Website concepts for different industries and business needs.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1 -->
+      <article class="project-card">
+        <div class="project-image">
+          <img
+            src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1100&q=85"
+            alt="Wahab Fitness Club gym website project"
+            onerror="this.onerror=null;this.src='https://placehold.co/1000x550/151515/D4A017?text=Gym+Website'">
+        </div>
+
+        <div class="project-info">
+          <div class="project-category">FITNESS & HEALTH</div>
+          <h2>Wahab Fitness Club</h2>
+          <p>
+            Gym website with plans, trainers, diet plan and WhatsApp join form.
+          </p>
+
+          <div class="project-footer">
+            <span class="project-number">PROJECT 01</span>
+            <a class="btn btn-outline btn-small"
+               href="https://wa.me/923412859319?text=Hi%20Wahab%2C%20I%20want%20to%20see%20the%20Wahab%20Fitness%20Club%20Live%20Demo."
+               target="_blank" rel="noopener">
+              Live Demo ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2 -->
+      <article class="project-card">
+        <div class="project-image">
+          <img
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1100&q=85"
+            alt="Restaurant and biryani shop website project"
+            onerror="this.onerror=null;this.src='https://placehold.co/1000x550/151515/D4A017?text=Restaurant+Website'">
+        </div>
+
+        <div class="project-info">
+          <div class="project-category">FOOD & RESTAURANT</div>
+          <h2>Restaurant Website</h2>
+          <p>
+            Restaurant website with menu, food photos and WhatsApp order button.
+          </p>
+
+          <div class="project-footer">
+            <span class="project-number">PROJECT 02</span>
+            <a class="btn btn-outline btn-small"
+               href="https://wa.me/923412859319?text=Hi%20Wahab%2C%20I%20want%20to%20see%20the%20Restaurant%20Website%20Live%20Demo."
+               target="_blank" rel="noopener">
+              Live Demo ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 3 -->
+      <article class="project-card">
+        <div class="project-image">
+          <img
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1100&q=85"
+            alt="Clothing store website project"
+            onerror="this.onerror=null;this.src='https://placehold.co/1000x550/151515/D4A017?text=Clothing+Store'">
+        </div>
+
+        <div class="project-info">
+          <div class="project-category">FASHION & RETAIL</div>
+          <h2>Clothing Store Website</h2>
+          <p>
+            Clothing store with product list, prices and WhatsApp order.
+          </p>
+
+          <div class="project-footer">
+            <span class="project-number">PROJECT 03</span>
+            <a class="btn btn-outline btn-small"
+               href="https://wa.me/923412859319?text=Hi%20Wahab%2C%20I%20want%20to%20see%20the%20Clothing%20Store%20Live%20Demo."
+               target="_blank" rel="noopener">
+              Live Demo ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 4 -->
+      <article class="project-card">
+        <div class="project-image">
+          <img
+            src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1100&q=85"
+            alt="Mobile shop website project"
+            onerror="this.onerror=null;this.src='https://placehold.co/1000x550/151515/D4A017?text=Mobile+Shop'">
+        </div>
+
+        <div class="project-info">
+          <div class="project-category">TECHNOLOGY & ELECTRONICS</div>
+          <h2>Mobile Shop Website</h2>
+          <p>
+            Mobile shop with mobiles, covers, earbuds and price list.
+          </p>
+
+          <div class="project-footer">
+            <span class="project-number">PROJECT 04</span>
+            <a class="btn btn-outline btn-small"
+               href="https://wa.me/923412859319?text=Hi%20Wahab%2C%20I%20want%20to%20see%20the%20Mobile%20Shop%20Live%20Demo."
+               target="_blank" rel="noopener">
+              Live Demo ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="container">
+  <div class="cta">
+    <div class="eyebrow">YOUR BUSINESS DESERVES A GREAT WEBSITE</div>
+
+    <h2>Want A Website Like This <span>For Your Business?</span></h2>
+
+    <p>
+      Let's create a modern, professional website that matches your brand
+      and helps your business grow online.
+    </p>
+
+    <a class="btn btn-gold"
+       href="https://wa.me/923412859319?text=Hi%20Wahab%2C%20I%20want%20to%20order%20a%20professional%20website%20for%20my%20business."
+       target="_blank" rel="noopener">
+      Order on WhatsApp ↗
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+
+    <div class="footer-content">
+
+      <div class="footer-about">
+        <a href="index.html" class="logo">
+          WAHAB <span>WEB STUDIO.</span>
+        </a>
+
+        <p>
+          Professional web design solutions for businesses.
+          Modern, mobile-friendly and business-focused websites
+          built to strengthen your online presence.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="work.html">My Work</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <a href="https://wa.me/923412859319" target="_blank" rel="noopener">
+          WhatsApp: 03412859319
+        </a>
+        <a href="https://instagram.com/itswahab786" target="_blank" rel="noopener">
+          Instagram: @itswahab786
+        </a>
+        <a href="https://instagram.com/itswahab786" target="_blank" rel="noopener">
+          Let's Connect
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © <span id="year"></span> Wahab Web Studio. All Rights Reserved.
+    </div>
+
+  </div>
+</footer>
+
+<script>
+// MOBILE NAVIGATION
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function(){
+  navLinks.classList.toggle("show");
+  menuBtn.textContent =
+    navLinks.classList.contains("show") ? "✕" : "☰";
+});
+
+// CLOSE MENU AFTER CLICKING A LINK
+document.querySelectorAll(".nav-links a").forEach(function(link){
+  link.addEventListener("click", function(){
+    navLinks.classList.remove("show");
+    menuBtn.textContent = "☰";
+  });
+});
+
+// CURRENT YEAR
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>

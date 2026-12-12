@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Reviews | Wahab Web Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #0A0A0A;
+            --gold: #D4A017;
+            --white: #FFFFFF;
+            --gray: #AAAAAA;
+            --card: #141414;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+        header {
+            width: 100%;
+            background: rgba(10, 10, 10, 0.96);
+            border-bottom: 1px solid rgba(212, 160, 23, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* PAGE HERO */
+        .page-hero {
+            padding: 100px 20px 65px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(10,10,10,0.88), rgba(10,10,10,0.96)),
+                url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80') center/cover;
+        }
+
+        .tag {
+            display: inline-block;
+            color: var(--gold);
+            border: 1px solid rgba(212,160,23,0.5);
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(38px, 6vw, 58px);
+            margin-bottom: 15px;
+        }
+
+        .page-hero h1 span {
+            color: var(--gold);
+        }
+
+        .page-hero p {
+            color: var(--gray);
+            font-size: 15px;
+        }
+
+        /* SECTION */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 42px);
+            margin-bottom: 10px;
+        }
+
+        .section-heading h2 span {
+            color: var(--gold);
+        }
+
+        .section-heading p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* REVIEW CARDS */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .review-card {
+            background: var(--card);
+            border: 1px solid rgba(212,160,23,0.17);
+            border-radius: 14px;
+            padding: 30px;
+            transition: 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .review-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--gold);
+            box-shadow: 0 12px 35px rgba(212,160,23,0.08);
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 23px;
+            letter-spacing: 4px;
+            margin-bottom: 18px;
+        }
+
+        .review-text {
+            color: #DDDDDD;
+            font-size: 14px;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 20px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(212,160,23,0.14);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 19px;
+        }
+
+        .reviewer h3 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .reviewer p {
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        .sample-label {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--gray);
+            font-size: 10px;
+            border: 1px solid #444;
+            border-radius: 20px;
+            padding: 3px 9px;
+        }
+
+        /* HOW IT WORKS */
+        .how-section {
+            background: #111111;
+            padding: 80px 0;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .step-card {
+            text-align: center;
+            background: var(--card);
+            border: 1px solid rgba(212,160,23,0.17);
+            border-radius: 14px;
+            padding: 35px 25px;
+            transition: 0.3s;
+        }
+
+        .step-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-6px);
+        }
+
+        .step-number {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0 auto 22px;
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: var(--gray);
+            font-size: 13px;
+        }
+
+        /* CTA */
+        .cta-section {
+            padding: 85px 20px;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 42px);
+            margin-bottom: 15px;
+        }
+
+        .cta-section h2 span {
+            color: var(--gold);
+        }
+
+        .cta-section p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .gold-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--black);
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .gold-btn:hover {
+            background: var(--white);
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #050505;
+            border-top: 1px solid rgba(212,160,23,0.2);
+            padding: 35px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: #101010;
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                border-bottom: 1px solid var(--gold);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 15px;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-hero {
+                padding: 75px 15px 55px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Wahab<span>.</span></a>
+
+                <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">
+                    ☰
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="work.html">My Work</a></li>
+                    <li><a href="reviews.html" class="active">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="container">
+            <span class="tag">CLIENT FEEDBACK</span>
+            <h1>Client <span>Reviews</span></h1>
+            <p>What my clients say about my work</p>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>What Clients <span>Say</span></h2>
+                <p>Feedback examples showcasing the experience of working with Wahab Web Studio.</p>
+            </div>
+
+            <div class="reviews-grid">
+
+                <!-- REVIEW 1 -->
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">
+                        "Wahab made my gym website in 2 days. Very fast and professional work. Now my clients join from WhatsApp."
+                    </p>
+                    <div class="reviewer">
+                        <div class="avatar">A</div>
+                        <div>
+                            <h3>Ahmed</h3>
+                            <p>Gym Owner, Karachi</p>
+                        </div>
+                    </div>
+                    <span class="sample-label">SAMPLE REVIEW</span>
+                </div>
+
+                <!-- REVIEW 2 -->
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">
+                        "My biryani shop website is amazing. Customers now order directly from WhatsApp. Highly recommended."
+                    </p>
+                    <div class="reviewer">
+                        <div class="avatar">B</div>
+                        <div>
+                            <h3>Bilal</h3>
+                            <p>Restaurant Owner</p>
+                        </div>
+                    </div>
+                    <span class="sample-label">SAMPLE REVIEW</span>
+                </div>
+
+                <!-- REVIEW 3 -->
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">
+                        "Very nice design and low price. Wahab understood my clothing business perfectly."
+                    </p>
+                    <div class="reviewer">
+                        <div class="avatar">F</div>
+                        <div>
+                            <h3>Fatima</h3>
+                            <p>Boutique Owner</p>
+                        </div>
+                    </div>
+                    <span class="sample-label">SAMPLE REVIEW</span>
+                </div>
+
+                <!-- REVIEW 4 -->
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">
+                        "Best service. My mobile shop website looks premium and works perfectly on mobile."
+                    </p>
+                    <div class="reviewer">
+                        <div class="avatar">U</div>
+                        <div>
+                            <h3>Usman</h3>
+                            <p>Mobile Shop Owner</p>
+                        </div>
+                    </div>
+                    <span class="sample-label">SAMPLE REVIEW</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>How It <span>Works</span></h2>
+                <p>Getting your professional website is simple and easy.</p>
+            </div>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3>Order on WhatsApp</h3>
+                    <p>Send me your business details on WhatsApp.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3>Review The Design</h3>
+                    <p>I will send you the design in 2 days for approval.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3>Your Website Goes Live</h3>
+                    <p>After your approval, your website goes live.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready To Start Your <span>Project?</span></h2>
+            <p>Let's build a professional website for your business.</p>
+
+            <a
+                href="https://wa.me/923412859319?text=Hi%20Wahab%2C%20I%20want%20to%20start%20my%20website%20project."
+                target="_blank"
+                rel="noopener"
+                class="gold-btn">
+                Start Your Project on WhatsApp →
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+
+            <div class="footer-content">
+
+                <a href="index.html" class="footer-logo">
+                    Wahab<span>.</span>
+                </a>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="services.html">Services</a>
+                    <a href="work.html">My Work</a>
+                    <a href="reviews.html">Reviews</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="footer-links">
+                    <a href="https://wa.me/923412859319" target="_blank" rel="noopener">WhatsApp</a>
+                    <a href="https://instagram.com/itswahab786" target="_blank" rel="noopener">Instagram</a>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © <span id="year"></span> Wahab Web Studio. All Rights Reserved.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+            navLinks.classList.toggle("show");
+
+            const isOpen = navLinks.classList.contains("show");
+            menuBtn.setAttribute("aria-expanded", isOpen);
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("show");
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.textContent = "☰";
+            });
+        });
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Wahab Web Studio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #0A0A0A;
+            --gold: #D4A017;
+            --white: #FFFFFF;
+            --gray: #AAAAAA;
+            --card: #141414;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* NAVBAR */
+        header {
+            width: 100%;
+            background: rgba(10, 10, 10, 0.96);
+            border-bottom: 1px solid rgba(212, 160, 23, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--white);
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--gold);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* PAGE HERO */
+        .page-hero {
+            padding: 90px 20px 65px;
+            text-align: center;
+            background:
+                linear-gradient(rgba(10,10,10,0.88), rgba(10,10,10,0.96)),
+                url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80') center/cover;
+        }
+
+        .tag {
+            display: inline-block;
+            color: var(--gold);
+            border: 1px solid rgba(212,160,23,0.5);
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(34px, 5vw, 55px);
+            margin-bottom: 15px;
+        }
+
+        .page-hero h1 span {
+            color: var(--gold);
+        }
+
+        .page-hero p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* CONTACT SECTION */
+        .contact-section {
+            padding: 80px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .section-title span {
+            color: var(--gold);
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        /* CONTACT DETAILS */
+        .contact-box,
+        .form-box {
+            background: var(--card);
+            border: 1px solid rgba(212,160,23,0.2);
+            border-radius: 15px;
+            padding: 35px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 27px;
+        }
+
+        .detail-icon {
+            min-width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            background: rgba(212,160,23,0.12);
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .detail-item h3 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .detail-item p,
+        .detail-item a {
+            color: var(--gray);
+            font-size: 13px;
+            word-break: break-word;
+        }
+
+        .detail-item a:hover {
+            color: var(--gold);
+        }
+
+        .gold-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--black);
+            padding: 14px 25px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .gold-btn:hover {
+            background: var(--white);
+            transform: translateY(-3px);
+        }
+
+        .contact-box .gold-btn {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        /* FORM */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background: #0A0A0A;
+            border: 1px solid #333;
+            border-radius: 7px;
+            padding: 13px 15px;
+            color: var(--white);
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(212,160,23,0.1);
+        }
+
+        .form-group select option {
+            background: #141414;
+            color: white;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-box .gold-btn {
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(30,150,80,0.12);
+            border: 1px solid #258b52;
+            color: #72e6a0;
+            padding: 14px;
+            border-radius: 7px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .form-note {
+            color: var(--gray);
+            font-size: 11px;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #050505;
+            border-top: 1px solid rgba(212,160,23,0.2);
+            padding: 35px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-logo {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .footer-logo span {
+            color: var(--gold);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            text-align: center;
+            color: #777;
+            font-size: 12px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: #101010;
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+                border-bottom: 1px solid var(--gold);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 15px;
+            }
+
+            .page-hero {
+                padding: 70px 15px 50px;
+            }
+
+            .contact-section {
+                padding: 55px 0;
+            }
+
+            .contact-box,
+            .form-box {
+                padding: 25px 20px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">Wahab<span>.</span></a>
+
+                <button class="menu-btn" id="menuBtn"
+                    aria-label="Toggle navigation" aria-expanded="false">
+                    ☰
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="work.html">My Work</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html" class="active">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div class="container">
+            <span class="tag">LET'S CONNECT</span>
+            <h1>Contact Us / <span>Order Your Website</span></h1>
+            <p>Fill the form and I will contact you on WhatsApp within 1 hour.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+        <div class="container">
+
+            <div class="contact-grid">
+
+                <!-- LEFT: CONTACT DETAILS -->
+                <div>
+                    <h2 class="section-title">Get In <span>Touch</span></h2>
+                    <p class="section-subtitle">
+                        Have a project in mind? Let's discuss your website.
+                    </p>
+
+                    <div class="contact-box">
+
+                        <div class="detail-item">
+                            <div class="detail-icon">✆</div>
+                            <div>
+                                <h3>WhatsApp</h3>
+                                <a href="https://wa.me/923412859319" target="_blank" rel="noopener">
+                                    03412859319
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">◎</div>
+                            <div>
+                                <h3>Instagram</h3>
+                                <a href="https://instagram.com/itswahab786" target="_blank" rel="noopener">
+                                    @itswahab786
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">⌖</div>
+                            <div>
+                                <h3>Location</h3>
+                                <p>Raharki, Sindh, Pakistan</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">◷</div>
+                            <div>
+                                <h3>Working Hours</h3>
+                                <p>9 AM - 11 PM</p>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/923412859319?text=Hi%20Wahab%2C%20I%20want%20to%20discuss%20a%20website%20project."
+                           target="_blank"
+                           rel="noopener"
+                           class="gold-btn">
+                            Chat on WhatsApp →
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- RIGHT: ORDER FORM -->
+                <div>
+                    <h2 class="section-title">Order Your <span>Website</span></h2>
+                    <p class="section-subtitle">
+                        Share your details and choose your website package.
+                    </p>
+
+                    <div class="form-box">
+
+                        <div class="success-message" id="successMessage" role="status" aria-live="polite">
+                            Thank You! I Will Contact You On WhatsApp Soon
+                        </div>
+
+                        <form id="orderForm">
+
+                            <div class="form-group">
+                                <label for="name">Your Name *</label>
+                                <input
+                                    type="text"
+                                    id="name"
+                                    name="name"
+                                    placeholder="Enter your full name"
+                                    required
+                                    maxlength="80">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="business">Business Name *</label>
+                                <input
+                                    type="text"
+                                    id="business"
+                                    name="business"
+                                    placeholder="Enter your business name"
+                                    required
+                                    maxlength="100">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="e.g. 03XXXXXXXXX"
+                                    required
+                                    maxlength="20">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="websiteType">Website Type *</label>
+                                <select id="websiteType" name="websiteType" required>
+                                    <option value="">Select Website Type</option>
+                                    <option value="Business Website - Rs. 8,000">
+                                        Business Website - Rs. 8,000
+                                    </option>
+                                    <option value="Online Shop - Rs. 15,000">
+                                        Online Shop - Rs. 15,000
+                                    </option>
+                                    <option value="Landing Page - Rs. 5,000">
+                                        Landing Page - Rs. 5,000
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Your Message</label>
+                                <textarea
+                                    id="message"
+                                    name="message"
+                                    placeholder="Tell me about your website requirements..."
+                                    maxlength="1000"></textarea>
+                            </div>
+
+                            <button type="submit" class="gold-btn">
+                                Send Order on WhatsApp →
+                            </button>
+
+                            <p class="form-note">
+                                Your order details will open in WhatsApp. Press Send there to submit your request.
+                            </p>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+
+            <div class="footer-content">
+
+                <a href="index.html" class="footer-logo">
+                    Wahab<span>.</span>
+                </a>
+
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="services.html">Services</a>
+                    <a href="work.html">My Work</a>
+                    <a href="reviews.html">Reviews</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="footer-links">
+                    <a href="https://wa.me/923412859319" target="_blank" rel="noopener">WhatsApp</a>
+                    <a href="https://instagram.com/itswahab786" target="_blank" rel="noopener">Instagram</a>
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © <span id="year"></span> Wahab Web Studio. All Rights Reserved.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobile Navigation
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+            navLinks.classList.toggle("show");
+
+            const isOpen = navLinks.classList.contains("show");
+            menuBtn.setAttribute("aria-expanded", isOpen);
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("show");
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.textContent = "☰";
+            });
+        });
+
+        // Automatic Copyright Year
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // WhatsApp Order Form
+        const orderForm = document.getElementById("orderForm");
+        const successMessage = document.getElementById("successMessage");
+
+        orderForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (!orderForm.checkValidity()) {
+                orderForm.reportValidity();
+                return;
+            }
+
+            const name = document.getElementById("name").value.trim();
+            const business = document.getElementById("business").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const websiteType = document.getElementById("websiteType").value;
+            const message = document.getElementById("message").value.trim();
+
+            const whatsappMessage =
+                "Hello Wahab! I want to order a website.\n\n" +
+                "Name: " + name + "\n" +
+                "Business Name: " + business + "\n" +
+                "Phone Number: " + phone + "\n" +
+                "Website Type: " + websiteType + "\n" +
+                "Message: " + (message || "No additional message") + "\n\n" +
+                "Please contact me about my project. Thank you!";
+
+            const whatsappURL =
+                "https://wa.me/923412859319?text=" +
+                encodeURIComponent(whatsappMessage);
+
+            successMessage.style.display = "block";
+
+            // Open WhatsApp with the submitted order details
+            window.open(whatsappURL, "_blank");
+
+            successMessage.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        });
+    </script>
+
+</body>
+</html>
